@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Manrope:wght@400;600;800&family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;700&family=Nunito+Sans:wght@400;600;700&family=Righteous&family=Poppins:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&family=Bitter:wght@500;700&family=Outfit:wght@400;500;700&family=Baloo+2:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"#org","name":"River Willow Hideaways","url":"https://www.riverwillowhideaways.com/","email":"jkwenterprisesllc0606@gmail.com","founder":[{"@type":"Person","name":"Josh Walker"},{"@type":"Person","name":"Kimberly Walker"}]},
+{"@type":"Organization","@id":"#org","name":"River Willow Hideaways","url":"https://www.riverwillowhideaways.com/","founder":[{"@type":"Person","name":"Josh Walker"},{"@type":"Person","name":"Kimberly Walker"}]},
 {"@type":"VacationRental","name":"Walker Woods Hideaway","description":"Three-level log cabin on wooded acreage in Lanesville, Indiana with a 9-person hot tub, private walking trail, game room and fire pit. About 15 minutes from Louisville.","address":{"@type":"PostalAddress","addressLocality":"Lanesville","addressRegion":"IN","addressCountry":"US"},"containsPlace":{"@type":"Accommodation","numberOfBedrooms":4,"numberOfBathroomsTotal":3,"occupancy":{"@type":"QuantitativeValue","maxValue":12}},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Hot tub","value":true},{"@type":"LocationFeatureSpecification","name":"Fire pit","value":true},{"@type":"LocationFeatureSpecification","name":"Game room","value":true}],"aggregateRating":{"@type":"AggregateRating","ratingValue":5.0,"reviewCount":78,"bestRating":5},"brand":{"@id":"#org"}},
 {"@type":"VacationRental","name":"Desert Disco Hideaway","description":"Disco-themed Phoenix home with a heated pool, spillover spa and bunk room. About 10 minutes from Phoenix Sky Harbor, Old Town Scottsdale and ASU.","address":{"@type":"PostalAddress","addressLocality":"Phoenix","addressRegion":"AZ","addressCountry":"US"},"containsPlace":{"@type":"Accommodation","numberOfBedrooms":3,"numberOfBathroomsTotal":2,"occupancy":{"@type":"QuantitativeValue","maxValue":8}},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Pool","value":true},{"@type":"LocationFeatureSpecification","name":"Hot tub","value":true}],"aggregateRating":{"@type":"AggregateRating","ratingValue":4.95,"reviewCount":40,"bestRating":5},"brand":{"@id":"#org"}},
 {"@type":"VacationRental","name":"Turtle Cove Hideaway","description":"Cape Coral canal home with a private dock, pool, hot tub, screened lanai, kayaks and fishing gear. Near Sanibel and Fort Myers Beach.","address":{"@type":"PostalAddress","addressLocality":"Cape Coral","addressRegion":"FL","addressCountry":"US"},"containsPlace":{"@type":"Accommodation","numberOfBedrooms":4,"numberOfBathroomsTotal":2,"occupancy":{"@type":"QuantitativeValue","maxValue":10}},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Pool","value":true},{"@type":"LocationFeatureSpecification","name":"Hot tub","value":true},{"@type":"LocationFeatureSpecification","name":"Kayaks","value":true}],"aggregateRating":{"@type":"AggregateRating","ratingValue":5.0,"reviewCount":17,"bestRating":5},"brand":{"@id":"#org"}}
@@ -169,6 +169,16 @@ section{padding:84px 0}
 .cta-band p{opacity:.88;margin:0}
 .cta-band .actions{display:flex;flex-direction:column;gap:10px}
 .cta-band .btn-ghost{background:transparent;color:inherit;border-color:currentColor}
+.msg-box{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:40px;scroll-margin-top:90px}
+.msg-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.msg-form label{display:flex;flex-direction:column;gap:6px;font:600 .9rem/1.2 var(--sans)}
+.msg-form .full{grid-column:1/-1}
+.msg-form input,.msg-form select,.msg-form textarea{font:400 1rem/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.msg-form input:focus,.msg-form select:focus,.msg-form textarea:focus{outline:none;border-color:var(--forest)}
+.msg-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#msgStatus{color:var(--muted);font-size:.95rem}
+.msg-hp{position:absolute;left:-9999px}
+@media(max-width:820px){.msg-box{padding:26px}.msg-form{grid-template-columns:1fr}}
 @media(max-width:820px){.cta-band{grid-template-columns:1fr;padding:32px}}
 
 /* detail pages */
@@ -609,7 +619,7 @@ body[data-design="3"] .badge{left:50%;transform:translateX(-50%);top:auto;bottom
       <details><summary>Can I bring my dog?</summary><p>Dogs are allowed at Walker Woods and Turtle Cove with prior approval. Just ask us before you book. Desert Disco is pet-free.</p></details>
       <details><summary>Is the pool heated?</summary><p>At Turtle Cove, pool heat is included: tell us 48 hours ahead and we'll set it to 84°F. At Desert Disco, the spa is heated year-round and pool heat is available October through May for an added fee with 48 hours' notice.</p></details>
       <details><summary>Are the homes good for babies and toddlers?</summary><p>Turtle Cove has a Pack 'n Play, high chair, booster seat, toys, outlet covers and extra locks on the pool doors. Walker Woods has a crib, high chair, stair gates and a kids' bunk room with toys.</p></details>
-      <details><summary>How do I reach you?</summary><p>Email us any time at jkwenterprisesllc0606@gmail.com.</p></details>
+      <details><summary>How do I reach you?</summary><p>Tap <a href="#message">Contact the host</a> and send us a message. It comes straight to Josh and Kimberly, and we answer fast.</p></details>
     </div>
   </section>
 
@@ -619,8 +629,23 @@ body[data-design="3"] .badge{left:50%;transform:translateX(-50%);top:auto;bottom
         <div><div class="eyebrow" style="color:#f0c79e">Plan your stay</div><h2>Pick your hideaway and check your dates.</h2><p>Questions about a home, a group trip or a special occasion? Send us a note and we'll help you plan it.</p></div>
         <div class="actions">
           <a class="btn btn-light" href="https://book.riverwillowhideaways.com/en/properties">Check availability</a>
-          <a class="btn btn-ghost" href="mailto:jkwenterprisesllc0606@gmail.com?subject=Stay%20question">Email Josh &amp; Kimberly</a>
+          <a class="btn btn-ghost" href="#message">Contact the host</a>
         </div>
+      </div>
+      <div class="msg-box" id="message">
+        <div class="section-head" style="margin-bottom:22px"><div class="eyebrow">Contact the host</div><h2>Send us a message</h2><p>Ask about a home, a group trip or a special occasion. It goes right to Josh and Kimberly, and we'll write back to the email you give us.</p></div>
+        <form id="msgForm" class="msg-form" novalidate>
+          <input type="hidden" name="access_key" value="62daaa0e-7612-4fee-8292-70a7e2eb1ba3">
+          <input type="hidden" name="from_name" value="River Willow Hideaways website">
+          <input type="hidden" name="subject" id="msgSubject" value="New message from the website">
+          <input type="checkbox" name="botcheck" class="msg-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Your name<input name="name" required autocomplete="name"></label>
+          <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Which home?<select name="home" id="msgHome"><option>Not sure yet</option><option>Walker Woods</option><option>Desert Disco</option><option>Turtle Cove</option></select></label>
+          <label>Dates (optional)<input name="dates" placeholder="e.g. Mar 18 to 21"></label>
+          <label class="full">Your message<textarea name="message" rows="5" required></textarea></label>
+          <div class="full msg-row"><button class="btn btn-primary" type="submit" id="msgBtn">Send message</button><span id="msgStatus" role="status" aria-live="polite"></span></div>
+        </form>
       </div>
     </div>
   </section>
@@ -710,7 +735,7 @@ body[data-design="3"] .badge{left:50%;transform:translateX(-50%);top:auto;bottom
         <h3>Book Walker Woods</h3>
         <ul><li>✓ Sleeps 10 in beds, up to 12 with couches</li><li>✓ Dogs allowed with prior approval</li><li>✓ Free parking on site</li></ul>
         <a class="btn btn-primary btn-block" data-book-link href="https://book.riverwillowhideaways.com/en/properties/6ae57a2c2bc2750013e4b877">Check dates and book</a>
-        <a class="btn btn-ghost btn-block" href="mailto:jkwenterprisesllc0606@gmail.com?subject=Walker%20Woods%20question">Ask us a question</a>
+        <a class="btn btn-ghost btn-block" href="#message" data-msg-home="Walker Woods">Contact the host</a>
       </aside>
     </div>
     <div class="near"><h2>Where you’ll be</h2><p class="near-intro">Lanesville sits in the rolling hills of Southern Indiana, a quiet country drive from downtown Louisville.</p>
@@ -793,7 +818,7 @@ body[data-design="3"] .badge{left:50%;transform:translateX(-50%);top:auto;bottom
         <h3>Book Desert Disco</h3>
         <ul><li>✓ Sleeps 8 in 3 bedrooms</li><li>✓ Pool heat Oct–May for a fee, 48 hrs' notice</li><li>✓ No pets</li></ul>
         <a class="btn btn-primary btn-block" data-book-link href="https://book.riverwillowhideaways.com/en/properties/6ae57a352bc2750013e4ba68">Check dates and book</a>
-        <a class="btn btn-ghost btn-block" href="mailto:jkwenterprisesllc0606@gmail.com?subject=Desert%20Disco%20question">Ask us a question</a>
+        <a class="btn btn-ghost btn-block" href="#message" data-msg-home="Desert Disco">Contact the host</a>
         <p class="fine">Phoenix STR permit STR-2026-002168</p>
       </aside>
     </div>
@@ -890,7 +915,7 @@ body[data-design="3"] .badge{left:50%;transform:translateX(-50%);top:auto;bottom
         <h3>Book Turtle Cove</h3>
         <ul><li>✓ Sleeps 10 in 4 bedrooms</li><li>✓ Pool heat included, 48 hrs' notice</li><li>✓ Dogs allowed with prior approval</li></ul>
         <a class="btn btn-primary btn-block" data-book-link href="https://book.riverwillowhideaways.com/en/properties/6ae57a3b2bc2750013e4bc1d">Check dates and book</a>
-        <a class="btn btn-ghost btn-block" href="mailto:jkwenterprisesllc0606@gmail.com?subject=Turtle%20Cove%20question">Ask us a question</a>
+        <a class="btn btn-ghost btn-block" href="#message" data-msg-home="Turtle Cove">Contact the host</a>
         <p class="fine">Florida DBPR license DWE4608675 · Cape Coral rental registration RR-009175-2026</p>
       </aside>
     </div>
@@ -915,7 +940,7 @@ body[data-design="3"] .badge{left:50%;transform:translateX(-50%);top:auto;bottom
     <div class="foot">
       <div><a class="brand" href="#" data-home><img src="img/logo-sm.png" alt="River Willow Hideaways" style="height:64px"></a><p style="margin-top:12px;max-width:34ch">Family-run vacation homes in Southern Indiana, Phoenix and Cape Coral.</p></div>
       <div><h4>Our homes</h4><ul><li><a href="#walker-woods">Walker Woods Hideaway, Lanesville IN</a></li><li><a href="#desert-disco">Desert Disco Hideaway, Phoenix AZ</a></li><li><a href="#turtle-cove">Turtle Cove Hideaway, Cape Coral FL</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:jkwenterprisesllc0606@gmail.com">jkwenterprisesllc0606@gmail.com</a></li><li><a href="https://book.riverwillowhideaways.com/en/properties">Book a stay</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#message">Contact the host</a></li><li><a href="https://book.riverwillowhideaways.com/en/properties">Book a stay</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 River Willow Hideaways · JKW Enterprises LLC</span><span>Phoenix STR-2026-002168 · FL DBPR DWE4608675 · Cape Coral RR-009175-2026</span></div>
   </div>
@@ -1247,6 +1272,24 @@ if(row)Object.keys(H).forEach(function(k){var h=H[k],l=upcoming(h);if(!l.length)
  var a=[e.a,e.a2].filter(function(a){return a&&a.s>=today;})[0];if(a){var s=el('span','ev-alert');s.appendChild(el('i'));s.appendChild(document.createTextNode('Still open: '+(a.x?a.x+', ':'')+fmt(a.s,a.e)));c.appendChild(s);}
  row.appendChild(c);});
 if(any)tz.hidden=false;
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('msgForm'); if(!f) return;
+  var sel=document.getElementById('msgHome'), st=document.getElementById('msgStatus'), btn=document.getElementById('msgBtn'), subj=document.getElementById('msgSubject');
+  document.querySelectorAll('[data-msg-home]').forEach(function(a){a.addEventListener('click',function(){sel.value=a.getAttribute('data-msg-home');});});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return;}
+    subj.value='Website message: '+sel.value+' ('+f.elements['name'].value+')';
+    btn.disabled=true; st.textContent='Sending…';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+      .then(function(r){return r.json();})
+      .then(function(d){ if(d.success){f.reset(); st.textContent='Thanks! Your message is on its way. We\'ll write back soon.';} else {throw 0;} })
+      .catch(function(){st.textContent='Sorry, that didn\'t send. Please try again in a minute.';})
+      .then(function(){btn.disabled=false;});
+  });
 })();
 </script>
 </body>
