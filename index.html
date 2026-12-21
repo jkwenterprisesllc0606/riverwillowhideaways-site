@@ -477,16 +477,18 @@ body[data-design="3"] .badge{left:50%;transform:translateX(-50%);top:auto;bottom
 .nav{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:". brand right" "links links links";height:auto;padding-top:16px;row-gap:12px;transition:padding .25s}
 .nav .brand{grid-area:brand;justify-self:center}
 .nav .nav-right{grid-area:right;justify-self:end}
+.nav .nav-right .btn{padding:17px 32px;font-size:1.15rem;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .nav ul{grid-area:links;justify-content:center;gap:clamp(18px,3vw,40px);border-top:1px solid var(--line);padding:11px 0 13px;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.brand img,body[data-design="7"] .brand img{height:100px;transition:height .25s,padding .25s;padding:8px 120px;border-radius:20px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.brand img,body[data-design="7"] .brand img{height:104px;transition:height .25s,padding .25s;padding:7px 100px;border-radius:20px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 header.top.shrink .nav{padding-top:8px;row-gap:8px}
-header.top.shrink .brand img{height:60px;padding:5px 70px}
+header.top.shrink .brand img{height:62px;padding:5px 60px}
 section[id],.msg-box{scroll-margin-top:170px}
 @media(max-width:860px){
   .nav{grid-template-areas:". brand right";padding:10px 0;row-gap:0}
-  .brand img,body[data-design="7"] .brand img{height:64px;padding:6px 22px}
+  .brand img,body[data-design="7"] .brand img{height:62px;padding:6px 16px}
   header.top.shrink .brand img{height:52px;padding:5px 18px}
-  .nav .nav-right .btn{padding:10px 14px;font-size:.85rem}
+  .nav .nav-right .btn{padding:11px 16px;font-size:.95rem;font-weight:800}
+  .nav .nav-right{margin-right:14px}
   section[id],.msg-box{scroll-margin-top:90px}
 }
 @media(max-width:560px){.nav{grid-template-columns:1fr;grid-template-areas:"brand"}.nav .nav-right{display:none}}
@@ -499,7 +501,7 @@ section[id],.msg-box{scroll-margin-top:170px}
 
 <header class="top">
   <div class="wrap nav">
-    <a class="brand" href="#" data-home aria-label="River Willow Hideaways home"><img src="img/logo-wide.png" alt="River Willow Hideaways"></a>
+    <a class="brand" href="#" data-home aria-label="River Willow Hideaways home"><img src="img/logo-rwh-v3.png" alt="River Willow Hideaways"></a>
     <ul>
       <li><a href="#homes" data-home>Our homes</a></li>
       <li><a href="#reviews" data-home>Reviews</a></li>
@@ -957,7 +959,7 @@ section[id],.msg-box{scroll-margin-top:170px}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><a class="brand" href="#" data-home><img src="img/logo-wide.png" alt="River Willow Hideaways" style="height:64px"></a><p style="margin-top:12px;max-width:34ch">Family-run vacation homes in Southern Indiana, Phoenix and Cape Coral.</p></div>
+      <div><a class="brand" href="#" data-home><img src="img/logo-rwh-v3.png" alt="River Willow Hideaways" style="height:64px"></a><p style="margin-top:12px;max-width:34ch">Family-run vacation homes in Southern Indiana, Phoenix and Cape Coral.</p></div>
       <div><h4>Our homes</h4><ul><li><a href="#walker-woods">Walker Woods Hideaway, Lanesville IN</a></li><li><a href="#desert-disco">Desert Disco Hideaway, Phoenix AZ</a></li><li><a href="#turtle-cove">Turtle Cove Hideaway, Cape Coral FL</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#message">Contact the host</a></li><li><a href="https://book.riverwillowhideaways.com/en/properties">Book a stay</a></li></ul></div>
     </div>
