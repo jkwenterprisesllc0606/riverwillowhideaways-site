@@ -68,7 +68,7 @@ body[data-view="turtle-cove"] #turtle-cove{display:block}
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{height:44px;width:auto}
+.brand img{height:clamp(44px,calc(10vw + 8px),52px);width:auto}
 [data-theme="dark"] .brand img{background:#fbf8f3;border-radius:10px;padding:3px 6px}
 .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:.94rem;font-weight:500}
 .nav ul a{text-decoration:none;color:var(--muted)}
@@ -913,7 +913,7 @@ body[data-design="3"] .badge{left:50%;transform:translateX(-50%);top:auto;bottom
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><a class="brand" href="#" data-home><img src="img/logo-sm.png" alt="River Willow Hideaways" style="height:56px"></a><p style="margin-top:12px;max-width:34ch">Family-run vacation homes in Southern Indiana, Phoenix and Cape Coral.</p></div>
+      <div><a class="brand" href="#" data-home><img src="img/logo-sm.png" alt="River Willow Hideaways" style="height:64px"></a><p style="margin-top:12px;max-width:34ch">Family-run vacation homes in Southern Indiana, Phoenix and Cape Coral.</p></div>
       <div><h4>Our homes</h4><ul><li><a href="#walker-woods">Walker Woods Hideaway, Lanesville IN</a></li><li><a href="#desert-disco">Desert Disco Hideaway, Phoenix AZ</a></li><li><a href="#turtle-cove">Turtle Cove Hideaway, Cape Coral FL</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:jkwenterprisesllc0606@gmail.com">jkwenterprisesllc0606@gmail.com</a></li><li><a href="https://book.riverwillowhideaways.com/en/properties">Book a stay</a></li></ul></div>
     </div>
