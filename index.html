@@ -1318,7 +1318,7 @@ if(any)tz.hidden=false;
 })();
 </script>
 <script>
-(function(){var h=document.querySelector('header.top');if(!h)return;function f(){h.classList.toggle('shrink',window.scrollY>40);}window.addEventListener('scroll',f,{passive:true});f();})();
+(function(){var h=document.querySelector('header.top');if(!h)return;function f(){var y=window.scrollY;if(y>150)h.classList.add('shrink');else if(y<10)h.classList.remove('shrink');}window.addEventListener('scroll',f,{passive:true});f();})();
 </script>
 </body>
 </html>
