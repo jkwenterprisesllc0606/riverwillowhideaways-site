@@ -771,6 +771,7 @@ section[id],.msg-box{scroll-margin-top:170px}
       <aside class="book">
         <h3>Book Walker Woods</h3>
         <ul><li>✓ Sleeps 10, all in beds</li><li>✓ Dogs allowed with prior approval</li><li>✓ Free parking on site</li></ul>
+        <div class="avcal" data-av="wwh" aria-label="Walker Woods availability"></div>
         <a class="btn btn-primary btn-block" data-book-link href="https://book.riverwillowhideaways.com/en/properties/6ae57a2c2bc2750013e4b877">Check dates and book</a>
         <a class="btn btn-ghost btn-block" href="#message" data-msg-home="Walker Woods">Contact the host</a>
       </aside>
@@ -854,6 +855,7 @@ section[id],.msg-box{scroll-margin-top:170px}
       <aside class="book">
         <h3>Book Desert Disco</h3>
         <ul><li>✓ Sleeps 8 in 3 bedrooms</li><li>✓ Pool heat Oct–May for a fee, 48 hrs' notice</li><li>✓ No pets</li></ul>
+        <div class="avcal" data-av="ddh" aria-label="Desert Disco availability"></div>
         <a class="btn btn-primary btn-block" data-book-link href="https://book.riverwillowhideaways.com/en/properties/6ae57a352bc2750013e4ba68">Check dates and book</a>
         <a class="btn btn-ghost btn-block" href="#message" data-msg-home="Desert Disco">Contact the host</a>
         <p class="fine">Phoenix STR permit STR-2026-002168 · Arizona TPT license 21659540</p>
@@ -951,6 +953,7 @@ section[id],.msg-box{scroll-margin-top:170px}
       <aside class="book">
         <h3>Book Turtle Cove</h3>
         <ul><li>✓ Sleeps 10 in 4 bedrooms</li><li>✓ Pool heat included, 48 hrs' notice</li><li>✓ Dogs allowed with prior approval</li></ul>
+        <div class="avcal" data-av="tch" aria-label="Turtle Cove availability"></div>
         <a class="btn btn-primary btn-block" data-book-link href="https://book.riverwillowhideaways.com/en/properties/6ae57a3b2bc2750013e4bc1d">Check dates and book</a>
         <a class="btn btn-ghost btn-block" href="#message" data-msg-home="Turtle Cove">Contact the host</a>
         <p class="fine">Florida DBPR license DWE4608675 · Cape Coral rental registration RR-009175-2026</p>
@@ -1333,5 +1336,54 @@ if(any)tz.hidden=false;
 (function(){var h=document.querySelector('header.top');if(!h)return;function f(){var y=window.scrollY;if(y>150)h.classList.add('shrink');else if(y<10)h.classList.remove('shrink');}window.addEventListener('scroll',f,{passive:true});f();})();
 </script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest(".rv-more");if(!b)return;var g=b.closest(".rv-section").querySelector(".rv-grid");g.querySelectorAll("figure[hidden]").forEach(function(f){f.hidden=false;});b.parentNode.remove();});</script>
+
+<style id="avcal-css">
+.avcal{margin:4px 0 14px;border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;background:var(--bg)}
+.avcal .avh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.avcal .avh b{font-size:.98rem}
+.avcal .avh button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.05rem;cursor:pointer;line-height:1}
+.avcal .avh button:disabled{opacity:.3;cursor:default}
+.avcal .avg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.avcal .avg i{font-style:normal;font-size:.7rem;color:var(--muted);padding:2px 0 4px}
+.avcal .avg span{font-size:.82rem;padding:6px 0;border-radius:7px;line-height:1.2}
+.avcal .avg span.bk{background:rgba(128,128,128,.22);color:var(--muted);text-decoration:line-through;text-decoration-color:#d64545;text-decoration-thickness:2px}
+.avcal .avg span.pa{opacity:.3}
+.avcal .avg span.td{outline:2px solid var(--forest);outline-offset:-2px;font-weight:700}
+.avcal .avk{display:flex;gap:14px;justify-content:center;margin-top:8px;font-size:.75rem;color:var(--muted)}
+.avcal .avk em{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.avcal .avk em:before{content:"";width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:var(--card)}
+.avcal .avk em.k2:before{background:rgba(128,128,128,.22);border-color:transparent;background-image:linear-gradient(to bottom right,transparent 45%,#d64545 45%,#d64545 58%,transparent 58%)}
+</style>
+<script id="avcal-js">
+(function(){
+  var M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function pad(n){return (n<10?"0":"")+n}
+  function key(y,m,d){return y+"-"+pad(m+1)+"-"+pad(d)}
+  function build(el,set){
+    var now=new Date(),ty=now.getFullYear(),tm=now.getMonth(),tk=key(ty,tm,now.getDate());
+    var off=0,max=11;
+    function draw(){
+      var y=ty+Math.floor((tm+off)/12),m=(tm+off)%12,first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+      var h='<div class="avh"><button type="button" class="pv" aria-label="Previous month"'+(off<=0?' disabled':'')+'>&#8249;</button><b>'+M[m]+' '+y+'</b><button type="button" class="nx" aria-label="Next month"'+(off>=max?' disabled':'')+'>&#8250;</button></div><div class="avg">';
+      ["S","M","T","W","T","F","S"].forEach(function(w){h+='<i>'+w+'</i>'});
+      for(var b=0;b<first;b++)h+='<span></span>';
+      for(var d=1;d<=n;d++){var k=key(y,m,d),c=k<tk?'pa':(set[k]?'bk':'');if(k===tk)c+=' td';h+='<span class="'+c+'"'+(set[k]&&k>=tk?' title="Booked"':'')+'>'+d+'</span>'}
+      h+='</div><div class="avk"><em>Open</em><em class="k2">Booked</em></div>';
+      el.innerHTML=h;
+      el.querySelector('.pv').onclick=function(){if(off>0){off--;draw()}};
+      el.querySelector('.nx').onclick=function(){if(off<max){off++;draw()}};
+    }
+    draw();
+  }
+  var els=document.querySelectorAll('.avcal[data-av]');if(!els.length)return;
+  fetch('data/availability.json?t='+Math.floor(Date.now()/600000)).then(function(r){return r.json()}).then(function(j){
+    els.forEach(function(el){
+      var set={},runs=(j.homes||{})[el.getAttribute('data-av')]||[];
+      runs.forEach(function(r){var a=new Date(r[0]+'T12:00:00'),b=new Date(r[1]+'T12:00:00');for(var d=a;d<=b;d=new Date(d.getTime()+864e5))set[key(d.getFullYear(),d.getMonth(),d.getDate())]=1});
+      build(el,set);
+    });
+  }).catch(function(){els.forEach(function(el){el.style.display='none'})});
+})();
+</script>
 </body>
 </html>

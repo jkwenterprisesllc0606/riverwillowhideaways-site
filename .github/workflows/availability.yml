@@ -1,0 +1,29 @@
+name: Update homepage calendars
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: availability
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Guesty calendars
+        env:
+          ICAL_WWH: ${{ secrets.ICAL_WWH }}
+          ICAL_DDH: ${{ secrets.ICAL_DDH }}
+          ICAL_TCH: ${{ secrets.ICAL_TCH }}
+        run: python3 scripts/update_availability.py
+      - name: Save if changed
+        run: |
+          if git diff --quiet -- data/availability.json; then echo "No change"; exit 0; fi
+          git config user.name "Calendar update"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/availability.json
+          git commit -m "Update booked dates"
+          git push
