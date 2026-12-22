@@ -486,24 +486,26 @@ body[data-design="3"] .badge{left:50%;transform:translateX(-50%);top:auto;bottom
 #storyBtn{margin-top:6px}
 
 /* ===== Centered logo header ===== */
-.nav{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:". brand right" "links links links";height:auto;padding-top:16px;row-gap:12px;transition:padding .25s}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"left brand right" "links links links";height:auto;padding-top:16px;row-gap:12px;transition:padding .25s}
 .nav .brand{grid-area:brand;justify-self:center}
 .nav .nav-right{grid-area:right;justify-self:end}
-.nav .nav-right .btn{padding:17px 32px;font-size:1.15rem;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.nav .nav-left{grid-area:left;justify-self:start;display:flex;align-items:center}
+.nav .nav-left .btn,.nav .nav-right .btn{padding:17px 0;width:190px;font-size:1.15rem;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .nav ul{grid-area:links;justify-content:center;gap:clamp(18px,3vw,40px);border-top:1px solid var(--line);padding:11px 0 13px;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .brand img,body[data-design="7"] .brand img{height:104px;transition:height .25s,padding .25s;padding:7px 100px;border-radius:20px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 header.top.shrink .nav{padding-top:8px;row-gap:8px}
 header.top.shrink .brand img{height:62px;padding:5px 60px}
 section[id],.msg-box{scroll-margin-top:170px}
 @media(max-width:860px){
-  .nav{grid-template-areas:". brand right";padding:10px 0;row-gap:0}
+  .nav{grid-template-areas:"left brand right";padding:10px 0;row-gap:0}
   .brand img,body[data-design="7"] .brand img{height:62px;padding:6px 16px}
   header.top.shrink .brand img{height:52px;padding:5px 18px}
-  .nav .nav-right .btn{padding:11px 16px;font-size:.95rem;font-weight:800}
+  .nav .nav-left .btn,.nav .nav-right .btn{padding:11px 0;width:124px;font-size:.95rem;font-weight:800}
   .nav .nav-right{margin-right:14px}
+  .nav .nav-left{margin-left:14px}
   section[id],.msg-box{scroll-margin-top:90px}
 }
-@media(max-width:560px){.nav{grid-template-columns:1fr;grid-template-areas:"brand"}.nav .nav-right{display:none}}
+@media(max-width:560px){.nav{grid-template-columns:1fr;grid-template-areas:"brand"}.nav .nav-right,.nav .nav-left{display:none}}
 </style>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <script src="vendor/leaflet.js" defer></script>
@@ -513,6 +515,7 @@ section[id],.msg-box{scroll-margin-top:170px}
 
 <header class="top">
   <div class="wrap nav">
+    <div class="nav-left"><a class="btn btn-primary" href="https://book.riverwillowhideaways.com/en/properties">Book now</a></div>
     <a class="brand" href="#" data-home aria-label="River Willow Hideaways home"><img src="img/logo-rwh-v9.png" alt="River Willow Hideaways"></a>
     <ul>
       <li><a href="#homes" data-home>Our homes</a></li>
